@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Login</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Cursive', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 320px;
+    backdrop-filter: blur(10px);
+    animation: pop 1s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .login-box h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 28px;
+  }
+
+  .login-box input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .login-box button:hover {
+    background: #e60050;
+  }
+
+  .hearts {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    color: #fff;
+    opacity: 0.7;
+    animation: float 8s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(-110vh) translateX(-20px) rotate(90deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="login-box">
+  <h2>💖 Love Login 💖</h2>
+  <input type="text" id="username" placeholder="Enter Username">
+  <input type="password" id="password" placeholder="Enter Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+  // Hearts background
+  const colors = ["#fff", "#ffb6c1", "#ff69b4", "#ffc0cb"];
+  const container = document.getElementById("hearts");
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+    heart.style.left = `${Math.random() * 100}vw`;
+    heart.style.animationDuration = `${Math.random() * 5 + 5}s`;
+    heart.style.animationDelay = `${Math.random() * 5}s`;
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    container.appendChild(heart);
+  }
+
+  // Login system
+  function login() {
+    const user = document.getElementById("username").value.toLowerCase();
+    const pass = document.getElementById("password").value.toLowerCase();
+
+    if (user === "tisha" && pass === "tamim+tisha") {
+      window.location.href = "love.html";
+    } else {
+      alert("❌ Wrong username or password! Only for Tamim ❤️ Tisha!");
+    }
+  }
+</script>
+
+</body>
+</html>
